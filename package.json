@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Monday.com to Discord webhook integration",
   "scripts": {
-    "start": "node server.local.js",
-    "dev": "node --watch server.local.js",
+    "start": "node local-dev.js",
+    "dev": "node --watch local-dev.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
