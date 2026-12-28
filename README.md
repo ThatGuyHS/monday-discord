@@ -1,60 +1,46 @@
 # monday-discord
 
-Webhook integration that forwards Monday.com board events to a Discord channel.
+Posts changes on a Monday.com board to a Discord channel. It runs as a serverless function on Vercel, or as a small Node server on your own machine.
 
-## Supported Events
-
-- **Status changes** — posts an embed when any item's status column is updated
-- **New items** — posts an embed when a new item is created on a board
+| Monday event | Discord message |
+|---|---|
+| A column value changes | Item, column, previous value and new value |
+| An item is created | Item and board |
+| Anything else you subscribe to | A short message with the event type |
 
 ## Setup
 
-### 1. Install dependencies
+You need Node 22.9 or newer.
 
-```bash
+```sh
 npm install
-```
-
-### 2. Configure environment
-
-```bash
 cp .env.example .env
 ```
 
-Fill in your `.env`:
+Create a webhook in Discord (Channel settings > Integrations > Webhooks) and put its URL in `.env` as `DISCORD_WEBHOOK_URL`. On Vercel, add the same variable to the project instead.
 
-- `DISCORD_WEBHOOK_URL` — Create a webhook in Discord: Channel Settings > Integrations > Webhooks
-- `MONDAY_SIGNING_SECRET` — Found in your Monday.com app settings
-- `PORT` — defaults to 3000
-
-### 3. Run the server
-
-```bash
-npm start        # production
-npm run dev      # with auto-reload (Node 18+)
-```
-
-### 4. Expose your server
-
-For local development, use a tunnel like [ngrok](https://ngrok.com):
-
-```bash
-ngrok http 3000
-```
-
-### 5. Create a Monday.com webhook
-
-In your Monday.com app or via the API, create a webhook pointing to:
+Then create a webhook on your Monday board that points to:
 
 ```
-https://your-domain.com/webhook
+https://your-domain.com/api/webhook
 ```
 
-Subscribe to the events you want (`change_column_value`, `create_item`).
+Subscribe it to `change_column_value`, `create_item`, or both.
 
-## API
+## Run it locally
 
-| Route         | Method | Description                  |
-|---------------|--------|------------------------------|
-| `/`           | GET    | Health check                 |
-| `/webhook`    | POST   | Monday.com webhook endpoint  |
+```sh
+npm start      # http://localhost:3000
+npm run dev    # restarts when a file changes
+npm test
+```
+
+Monday has to reach your machine, so use a tunnel such as `ngrok http 3000`. The tests start a fake Discord server and check the messages, using payloads shaped like the ones in [Monday's webhook docs](https://developer.monday.com/api-reference/reference/webhooks).
+
+## Limitation
+
+The endpoint doesn't check who is calling it. Anyone who knows the URL can post to your Discord channel, so keep it private.
+
+## License
+
+MIT

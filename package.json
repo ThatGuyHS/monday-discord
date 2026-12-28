@@ -1,16 +1,18 @@
 {
   "name": "monday-discord",
   "version": "1.0.0",
-  "description": "Monday.com to Discord webhook integration",
+  "description": "Posts Monday.com board changes to a Discord channel",
   "scripts": {
-    "start": "node local-dev.js",
-    "dev": "node --watch local-dev.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node --env-file-if-exists=.env local-dev.js",
+    "dev": "node --env-file-if-exists=.env --watch local-dev.js",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "axios": "^1.14.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
   }
 }

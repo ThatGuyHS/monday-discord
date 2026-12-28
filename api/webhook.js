@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { event, challenge } = req.body;
+  const { event, challenge } = req.body || {};
 
   // Monday sends a challenge on webhook creation — echo it back
   if (challenge) {
@@ -93,7 +93,7 @@ function buildDiscordMessage(event) {
 function formatValue(val) {
   if (!val) return null;
   if (typeof val === "string") return val;
-  if (val.label) return val.label;
+  if (val.label) return typeof val.label === "string" ? val.label : val.label.text;
   if (val.text) return val.text;
   return JSON.stringify(val);
 }
